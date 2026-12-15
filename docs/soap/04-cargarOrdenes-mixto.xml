@@ -1,0 +1,27 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:st="http://serviciotecnico.uio.edu/servicio-tecnico">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <st:cargarOrdenesRequest>
+      <st:orden>
+        <st:fila>1</st:fila>
+        <st:codigo>REP-0020</st:codigo>
+        <st:clienteNombre>Mateo Ríos</st:clienteNombre>
+        <st:imei>351122334455667</st:imei>
+        <st:fechaIngreso>2026-12-15</st:fechaIngreso>
+        <st:costo>75.00</st:costo>
+        <st:estado>RECIBIDA</st:estado>
+        <st:marcaNombre>Samsung</st:marcaNombre>
+      </st:orden>
+      <st:orden>
+        <st:fila>2</st:fila>
+        <st:codigo>INVALIDO</st:codigo>
+        <st:clienteNombre>Error Prueba</st:clienteNombre>
+        <st:imei>123</st:imei>
+        <st:fechaIngreso>2026-12-15</st:fechaIngreso>
+        <st:costo>-5.00</st:costo>
+        <st:estado>RECIBIDA</st:estado>
+        <st:marcaNombre>Apple</st:marcaNombre>
+      </st:orden>
+    </st:cargarOrdenesRequest>
+  </soapenv:Body>
+</soapenv:Envelope>

@@ -1,0 +1,8 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:st="http://serviciotecnico.uio.edu/servicio-tecnico">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <st:consultarOrdenReparacionPorCodigoRequest>
+      <st:codigo></st:codigo>
+    </st:consultarOrdenReparacionPorCodigoRequest>
+  </soapenv:Body>
+</soapenv:Envelope>

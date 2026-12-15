@@ -1,0 +1,216 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_source": "insomnia.desktop.app:v9.0.0",
+  "resources": [
+    {
+      "_id": "wrk_st_tema8",
+      "_type": "workspace",
+      "name": "Tema 8 - Servicio Técnico de Celulares",
+      "description": "Colección REST y SOAP para el módulo Servicio Técnico de Celulares"
+    },
+    {
+      "_id": "env_st_base",
+      "_type": "environment",
+      "parentId": "wrk_st_tema8",
+      "name": "Base Local",
+      "data": {
+        "base_url": "http://localhost:8080",
+        "token_admin": "PEGAR_TOKEN_ADMIN_AQUI",
+        "token_usuario": "PEGAR_TOKEN_BIBLIOTECARIO_AQUI"
+      }
+    },
+    {
+      "_id": "req_st_login_admin",
+      "_type": "request",
+      "parentId": "wrk_st_tema8",
+      "name": "1. Auth - Login ADMIN",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/auth/login",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"admin\",\n  \"password\": \"TU_PASSWORD_ADMIN\"\n}"
+      }
+    },
+    {
+      "_id": "req_st_listar_marcas",
+      "_type": "request",
+      "parentId": "wrk_st_tema8",
+      "name": "2. Marcas - Listar",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/marcas",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token_admin }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_st_listar_ordenes",
+      "_type": "request",
+      "parentId": "wrk_st_tema8",
+      "name": "3. Órdenes - Listar",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/ordenes-reparacion",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token_admin }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_st_sin_token_401",
+      "_type": "request",
+      "parentId": "wrk_st_tema8",
+      "name": "4. Órdenes - Sin Token (401)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/ordenes-reparacion"
+    },
+    {
+      "_id": "req_st_crear_ok_201",
+      "_type": "request",
+      "parentId": "wrk_st_tema8",
+      "name": "5. Órdenes - Crear válida (201)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/ordenes-reparacion",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token_admin }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"REP-0010\",\n  \"clienteNombre\": \"Valeria G\\u00f3mez\",\n  \"imei\": \"359876543210123\",\n  \"fechaIngreso\": \"2026-12-15\",\n  \"costo\": 55.0,\n  \"estado\": \"RECIBIDA\",\n  \"marcaId\": 1\n}"
+      }
+    },
+    {
+      "_id": "req_st_crear_invalida_400",
+      "_type": "request",
+      "parentId": "wrk_st_tema8",
+      "name": "6. Órdenes - Crear inválida (400)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/ordenes-reparacion",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token_admin }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"MALO\",\n  \"clienteNombre\": \"A\",\n  \"imei\": \"123\",\n  \"fechaIngreso\": \"2026-12-15\",\n  \"costo\": -10,\n  \"estado\": \"OTRO\",\n  \"marcaId\": 1\n}"
+      }
+    },
+    {
+      "_id": "req_st_editar_entregada_409",
+      "_type": "request",
+      "parentId": "wrk_st_tema8",
+      "name": "7. Órdenes - Editar ENTREGADA (409)",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/api/v1/ordenes-reparacion/3",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token_admin }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"REP-0003\",\n  \"clienteNombre\": \"Luis Fernando Ortiz\",\n  \"imei\": \"867452041234567\",\n  \"fechaIngreso\": \"2026-12-05\",\n  \"costo\": 40.0,\n  \"estado\": \"ENTREGADA\",\n  \"marcaId\": 3\n}"
+      }
+    },
+    {
+      "_id": "req_st_eliminar_no_admin_403",
+      "_type": "request",
+      "parentId": "wrk_st_tema8",
+      "name": "8. Órdenes - Eliminar sin rol ADMIN (403)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/v1/ordenes-reparacion/1",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token_usuario }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_st_eliminar_entregada_409",
+      "_type": "request",
+      "parentId": "wrk_st_tema8",
+      "name": "9. Órdenes - Eliminar ENTREGADA como ADMIN (409)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/v1/ordenes-reparacion/3",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token_admin }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_st_soap_wsdl",
+      "_type": "request",
+      "parentId": "wrk_st_tema8",
+      "name": "10. SOAP - Ver WSDL (?wsdl)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/ws/servicio-tecnico?wsdl"
+    },
+    {
+      "_id": "req_st_soap_ok",
+      "_type": "request",
+      "parentId": "wrk_st_tema8",
+      "name": "11. SOAP - consultarOrdenReparacionPorCodigo (OK)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/ws/servicio-tecnico",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        }
+      ],
+      "body": {
+        "mimeType": "text/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:st=\"http://biblioteca.uio.edu/servicio-tecnico\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <st:consultarOrdenReparacionPorCodigoRequest>\n      <st:codigo>REP-0001</st:codigo>\n    </st:consultarOrdenReparacionPorCodigoRequest>\n  </soapenv:Body>\n</soapenv:Envelope>\n"
+      }
+    },
+    {
+      "_id": "req_st_soap_fault",
+      "_type": "request",
+      "parentId": "wrk_st_tema8",
+      "name": "12. SOAP - consultarOrdenReparacionPorCodigo (Fault)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/ws/servicio-tecnico",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        }
+      ],
+      "body": {
+        "mimeType": "text/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:st=\"http://biblioteca.uio.edu/servicio-tecnico\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <st:consultarOrdenReparacionPorCodigoRequest>\n      <st:codigo>REP-9999</st:codigo>\n    </st:consultarOrdenReparacionPorCodigoRequest>\n  </soapenv:Body>\n</soapenv:Envelope>\n"
+      }
+    }
+  ]
+}
